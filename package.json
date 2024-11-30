@@ -1,0 +1,8 @@
+{
+  "name": "salessmartly-support",
+  "version": "1.0.0",
+  "description": "SalesSmartly customer-operations integration",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js", "test": "node --test" },
+  "dependencies": { "express": "^4.18.2", "axios": "^1.6.0" }
+}
