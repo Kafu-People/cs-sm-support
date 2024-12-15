@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>salessmartly-support - Agent inbox</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="dot">S</div>
+    <div><h1>salessmartly-support</h1><div class="muted">Customer-ops hub · AI + human</div></div>
+    <span class="spacer"></span>
+    <span class="pill">live · mock SalesSmartly</span>
+  </header>
+  <main>
+    <section class="card">
+      <h2>New inquiry (simulate web / WhatsApp QR / WeCom)</h2>
+      <form id="inq">
+        <input name="name" placeholder="Full name" required />
+        <input name="phone" placeholder="Phone" />
+        <input name="email" type="email" placeholder="Email" />
+        <input name="region" placeholder="Region (e.g. Toronto)" />
+        <input name="serviceType" placeholder="Service (e.g. Business immigration)" />
+        <select name="source">
+          <option value="web">web</option>
+          <option value="whatsapp-qr">whatsapp-qr</option>
+          <option value="wecom-qr">wecom-qr</option>
+        </select>
+        <input name="message" placeholder="Message" style="flex:1 1 100%" />
+        <button type="submit">Ingest</button>
+      </form>
+    </section>
+
+    <section class="inbox">
+      <div class="card">
+        <h2>Conversations <span class="muted" id="count"></span></h2>
+        <table>
+          <thead><tr><th>Contact</th><th>Channel</th><th>Handled by</th><th>Tags</th><th>SLA</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="5" class="muted">No conversations yet.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card thread">
+        <div id="head" class="muted">Select a conversation</div>
+        <div class="messages" id="messages"></div>
+        <form id="reply" hidden>
+          <input name="text" placeholder="Reply as agent..." autocomplete="off" style="flex:1" />
+          <button>Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
